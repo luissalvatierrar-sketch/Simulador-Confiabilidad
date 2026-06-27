@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub - Confiabilidad y Optimización de Equipos Industriales</title>
+    <!-- Tailwind CSS para diseño y Chart.js para gráficos dinámicos -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans leading-relaxed">
+
+    <!-- Contenedor Principal estilo GitHub Portfolio -->
+    <div class="max-w-5xl mx-auto px-4 py-8">
+        
+        <!-- Header del Repositorio -->
+        <header class="border-b border-gray-700 pb-6 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-blue-400 font-mono text-sm">Industrial-Engineering / Proyecto-Confiabilidad</span>
+                <h1 class="text-3xl font-bold tracking-tight text-white mt-1">Actividad 6: Probabilidad de Supervivencia y Solución Óptima</h1>
+            </div>
+            <a href="https://github.com" target="_blank" class="bg-gray-800 hover:bg-gray-700 border border-gray-600 px-4 py-1.5 rounded-md text-sm font-semibold inline-flex items-center gap-2">
+                <span>⭐ Star</span>
+            </a>
+        </header>
+
+        <!-- SECCIÓN 1: SIMULADOR INTERACTIVO -->
+        <section class="bg-gray-800 rounded-xl border border-gray-700 p-6 shadow-xl mb-8">
+            <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                📊 Simulador Dinámico de Parámetros
+            </h2>
+            
+            <!-- Controles del simulador -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-900/60 p-4 rounded-lg border border-gray-700 mb-6">
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Tasa de Fallo (λ)</label>
+                        <span id="lambdaVal" class="text-xs font-mono font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded">0.40</span>
+                    </div>
+                    <input type="range" id="lambdaSlider" min="0.1" max="1.5" step="0.05" value="0.40" class="w-full accent-blue-500 cursor-pointer">
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Tiempo Evaluación (a)</label>
+                        <span id="aVal" class="text-xs font-mono font-bold bg-pink-500/20 text-pink-400 px-2 py-0.5 rounded">2.00</span>
+                    </div>
+                    <input type="range" id="aSlider" min="0.2" max="5.0" step="0.1" value="2.00" class="w-full accent-pink-500 cursor-pointer">
+                </div>
+            </div>
+
+            <!-- Gráfico Dinámico -->
+            <div class="h-[300px] w-full bg-gray-900 rounded-lg p-2 border border-gray-700 relative mb-4">
+                <canvas id="liveChart"></canvas>
+            </div>
+
+            <!-- Output Matemático -->
+            <div class="bg-slate-950 p-4 rounded-lg font-mono text-sm border-l-4 border-emerald-500 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <span class="text-gray-400">Ecuación evaluada:</span>
+                    <span class="text-white block mt-0.5">P(T &gt; <span id="resA" class="text-pink-400">2.0</span>) = e<sup>-(<span id="resLambda" class="text-blue-400">0.40</span> · <span id="resA2" class="text-pink-400">2.0</span>)</sup></span>
+                </div>
+                <div class="text-right">
+                    <span class="text-gray-400 block text-xs">Probabilidad de Supervivencia</span>
+                    <span id="resPorcentaje" class="text-xl font-bold text-emerald-400">44.93%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: INTERPRETACIÓN ESTADÍSTICA -->
+        <section class="bg-gray-800 rounded-xl border border-gray-700 p-6 shadow-xl mb-8">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">
+                📖 Interpretación Estadística del Modelo
+            </h2>
+            <div class="space-y-4 text-gray-300 text-sm">
+                <p>
+                    La función de densidad dada <strong class="text-white">f(t) = λe⁻λᵗ</strong> modela el tiempo de vida mediante una **Distribución Exponencial**. Esta distribución posee propiedades clave en la ingeniería de confiabilidad:
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>
+                        <strong class="text-white">Propiedad de Falta de Memoria (Memoryless):</strong> El pasado no afecta al futuro. Que un equipo haya funcionado con éxito durante un tiempo <code class="bg-gray-900 px-1.5 py-0.5 rounded text-yellow-400">t</code> no modifica la probabilidad de que falle en el siguiente instante. Esto modela fallas puramente aleatorias (causas externas, picos de voltaje).
+                    </li>
+                    <li>
+                        <strong class="text-white">Relación con el MTTF:</strong> El tiempo medio antes de la falla (<em class="text-gray-400">Mean Time To Failure</em>) es exactamente el inverso de la tasa de fallos: <code class="bg-gray-900 px-1.5 py-0.5 rounded text-blue-400">MTTF = 1/λ</code>. Si disminuyes λ con el control deslizante, verás cómo la curva retiene el área durante más tiempo hacia la derecha.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: BÚSQUEDA DE UNA SOLUCIÓN ÓPTIMA -->
+        <section class="bg-gray-800 rounded-xl border border-gray-700 p-6 shadow-xl">
+            <h2 class="text-xl font-bold text-white mb-4 border-b border-gray-700 pb-2">
+                ⚙️ Búsqueda de una Solución Óptima
+            </h2>
+            <div class="space-y-4 text-gray-300 text-sm">
+                <p>
+                    ¿Cómo optimizamos este sistema industrial? Si dejamos que los equipos fallen libremente, los costos de reparación correctiva inmediata suelen ser catastróficos. Para encontrar un **Tiempo Óptimo de Reemplazo Preventivo (t*)**, planteamos un modelo matemático de optimización de costos por unidad de tiempo:
+                </p>
+                <div class="bg-gray-950 p-4 rounded-lg font-mono text-xs text-center border border-gray-700 my-2">
+                    Coste Esperado C(t_p) = [ C_preventivo · P(T &gt; t_p) + C_correctivo · P(T ≤ t_p) ] / E[Min(T, t_p)]
+                </div>
+                <p>
+                    Para una tasa de fallo constante (\(λ\)), sustituyendo los datos integrados de supervivencia obtenemos que el costo óptimo por unidad de tiempo depende directamente de equilibrar las siguientes variables operativas:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="bg-gray-900 p-3 rounded border border-gray-700">
+                        <h4 class="font-bold text-white mb-1 text-xs uppercase tracking-wider text-blue-400">1. Monitoreo</h4>
+                        <p class="text-xs">Reducir el parámetro λ mediante mantenimiento predictivo (termografía, análisis de vibración).</p>
+                    </div>
+                    <div class="bg-gray-900 p-3 rounded border border-gray-700">
+                        <h4 class="font-bold text-white mb-1 text-xs uppercase tracking-wider text-pink-400">2. Mitigación</h4>
+                        <p class="text-xs">Establecer el límite crítico <span class="font-mono">a</span> de reemplazo basándose en la tolerancia máxima de riesgo de la planta.</p>
+                    </div>
+                    <div class="bg-gray-900 p-3 rounded border border-gray-700">
+                        <h4 class="font-bold text-white mb-1 text-xs uppercase tracking-wider text-emerald-400">3. Redundancia</h4>
+                        <p class="text-xs">Colocar equipos en paralelo. Si la supervivencia de uno es P, con dos en paralelo el sistema óptimo escala a 1 - (1 - P)².</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script de Lógica e Interacción -->
+    <script>
+        const lambdaSlider = document.getElementById('lambdaSlider');
+        const aSlider = document.getElementById('aSlider');
+        const lambdaVal = document.getElementById('lambdaVal');
+        const aVal = document.getElementById('aVal');
+        const resA = document.getElementById('resA');
+        const resA2 = document.getElementById('resA2');
+        const resLambda = document.getElementById('resLambda');
+        const resPorcentaje = document.getElementById('resPorcentaje');
+
+        const ctx = document.getElementById('liveChart').getContext('2d');
+        let chart;
+
+        function calcDataset(lambda, a) {
+            const labels = [];
+            const dataF = [];
+            const dataArea = [];
+
+            for (let t = 0; t <= 5; t += 0.05) {
+                labels.push(t.toFixed(2));
+                const ft = lambda * Math.exp(-lambda * t);
+                dataF.push(ft);
+                dataArea.push(t >= a ? ft : null);
+            }
+            return { labels, dataF, dataArea };
+        }
+
+        function update() {
+            const lambda = parseFloat(lambdaSlider.value);
+            const a = parseFloat(aSlider.value);
+
+            lambdaVal.textContent = lambda.toFixed(2);
+            aVal.textContent = a.toFixed(2);
+            resA.textContent = a.toFixed(2);
+            resA2.textContent = a.toFixed(2);
+            resLambda.textContent = lambda.toFixed(2);
+
+            const survProb = Math.exp(-lambda * a);
+            resPorcentaje.textContent = (survProb * 100).toFixed(2) + "%";
+
+            const points = calcDataset(lambda, a);
+
